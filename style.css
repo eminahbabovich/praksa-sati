@@ -1,0 +1,113 @@
+:root {
+  --bg: #ffffff;
+  --panel: #f6f8f8;
+  --ink: #14161a;
+  --muted: #5b636b;
+  --line: #dfe3e6;
+  --teal: #0b5d63;
+  --teal-soft: #e5f0f0;
+  --red: #b3261e;
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 Inter, system-ui, sans-serif; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); }
+.center { text-align: center; margin-top: 60px; }
+h1 { font-size: 30px; line-height: 1.15; margin: 0 0 6px; }
+h2 { font-size: 19px; margin: 0 0 14px; }
+code { background: var(--panel); padding: 1px 5px; border-radius: 4px; }
+
+/* gornja traka */
+.bar { border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+.bar-in { display: flex; justify-content: space-between; align-items: center; min-height: 60px; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.dot { width: 12px; height: 12px; border-radius: 50%; background: var(--teal); }
+.who { display: flex; align-items: center; gap: 12px; font-size: 15px; color: var(--muted); }
+
+/* forme */
+label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+input { font: inherit; font-size: 16px; color: var(--ink); min-height: 44px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 8px; background: #fff; width: 100%; }
+input:focus { outline: 2px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
+button { font: inherit; font-size: 15px; min-height: 44px; padding: 8px 18px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+button:disabled { opacity: .55; cursor: default; }
+.primary { background: var(--teal); border-color: var(--teal); color: #fff; font-weight: 600; }
+.ghost { background: transparent; }
+.small { min-height: 34px; padding: 4px 10px; font-size: 14px; }
+.danger { color: var(--red); border-color: var(--red); }
+.msg { min-height: 1.4em; margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+.msg.err { color: var(--red); }
+.notice { background: #fff4e5; border: 1px solid #f0c48a; padding: 12px 16px; border-radius: 8px; }
+
+/* prijava */
+.auth { max-width: 420px; margin: 30px auto 60px; }
+.auth h1 { font-size: 28px; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; margin: 22px 0 18px; border: 1px solid var(--line); border-radius: 10px; padding: 4px; gap: 4px; }
+.tab { border: 0; background: transparent; }
+.tab.on { background: var(--teal-soft); color: var(--teal); font-weight: 600; }
+.auth .primary { width: 100%; margin-top: 4px; }
+.link { border: 0; background: none; color: var(--teal); padding: 0; min-height: 36px; font-size: 14px; text-decoration: underline; }
+
+/* kartice */
+.card { border: 1px solid var(--line); border-radius: 12px; padding: 22px; margin-bottom: 20px; background: #fff; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 20px; }
+.grid2 .card { margin-bottom: 20px; }
+.totals { display: flex; flex-direction: column; justify-content: center; gap: 18px; background: var(--teal); color: #fff; border: 0; }
+.totals span { display: block; font-size: 14px; opacity: .85; }
+.totals b { font-size: 34px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.totals.three { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; gap: 16px 48px; }
+.head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+
+.entry-form { display: grid; grid-template-columns: 170px 150px minmax(0, 1fr) auto; gap: 12px; align-items: end; }
+.entry-form label { margin: 0; }
+.actions { display: flex; gap: 8px; }
+
+/* tabele */
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th { text-align: left; font-size: 13px; font-weight: 600; color: var(--muted); padding: 8px 10px; border-bottom: 2px solid var(--ink); }
+td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.num { font-weight: 600; }
+td a { color: var(--teal); word-break: break-all; }
+.row-btns { display: flex; gap: 6px; justify-content: flex-end; }
+tr.detail > td { background: var(--panel); padding: 16px; }
+.detail table { background: #fff; }
+.detail-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+.student-name { font-weight: 600; }
+.student-mail { font-size: 13px; color: var(--muted); }
+
+@media (max-width: 760px) {
+  .grid2 { grid-template-columns: 1fr; gap: 0; }
+  .entry-form { grid-template-columns: 1fr 1fr; }
+  .entry-form .grow, .entry-form .actions { grid-column: 1 / -1; }
+  .totals { flex-direction: row; flex-wrap: wrap; gap: 14px 32px; }
+  .totals b { font-size: 26px; }
+  h1 { font-size: 25px; }
+  .stack thead { display: none; }
+  .stack tr { display: grid; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .stack td { display: flow-root; border: 0; padding: 3px 0 3px 7.5em; text-align: left; }
+  .stack td::before { content: attr(data-l); float: left; width: 7em; margin-left: -7.5em; color: var(--muted); font-size: 13px; font-weight: 400; }
+  .stack td:empty { display: none; }
+  .stack td.num { text-align: left; }
+  .row-btns { justify-content: flex-start; }
+  tr.detail { padding: 0; }
+  tr.detail > td { padding: 12px; }
+}
+
+/* PDF (print) */
+#print { display: none; }
+@media print {
+  @page { size: A4; margin: 16mm 14mm; }
+  body > *:not(#print) { display: none !important; }
+  #print { display: block; color: #000; font-size: 11pt; }
+  #print h1 { font-size: 18pt; margin: 0 0 2pt; }
+  #print h2 { font-size: 13pt; margin: 18pt 0 4pt; break-after: avoid; }
+  #print .meta { font-size: 9.5pt; color: #444; margin: 0 0 10pt; }
+  #print table { font-size: 10pt; margin-top: 6pt; }
+  #print th { color: #000; border-bottom: 1.5pt solid #000; padding: 4pt 6pt; }
+  #print td { padding: 4pt 6pt; border-bottom: .5pt solid #bbb; }
+  #print tr { break-inside: avoid; }
+  #print .pb { break-before: page; }
+  #print .sum td { font-weight: 700; border-top: 1.5pt solid #000; border-bottom: 0; }
+}

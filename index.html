@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidencija sati na praksi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <div class="brand"><span class="dot"></span><span id="appName">Evidencija sati</span></div>
+    <div class="who hidden" id="who">
+      <span id="whoName"></span>
+      <button id="logout" class="ghost">Odjava</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p id="setup" class="notice hidden">Aplikacija još nije povezana s bazom. Upiši Supabase URL i ključ u <code>config.js</code> (vidi README).</p>
+  <p id="loading" class="muted center">Učitavam…</p>
+
+  <!-- PRIJAVA / REGISTRACIJA -->
+  <section id="authView" class="hidden">
+    <div class="auth">
+      <h1>Evidencija sati na praksi</h1>
+      <p class="muted">Studenti upisuju sate i link na repo, mentor vidi sve na jednom mjestu.</p>
+      <div class="tabs" role="tablist">
+        <button id="tabLogin" class="tab on" role="tab">Prijava</button>
+        <button id="tabSignup" class="tab" role="tab">Registracija</button>
+      </div>
+      <form id="authForm" novalidate>
+        <label id="nameRow" class="hidden">Ime i prezime<input id="aName" autocomplete="name"></label>
+        <label>Email<input id="aEmail" type="email" autocomplete="email" required></label>
+        <label>Lozinka<input id="aPass" type="password" autocomplete="current-password" minlength="6" required></label>
+        <button type="submit" class="primary" id="authBtn">Prijavi se</button>
+        <p id="authMsg" class="msg"></p>
+        <button type="button" id="forgot" class="link">Zaboravio si lozinku?</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- NOVA LOZINKA (dolazi se preko linka iz maila) -->
+  <section id="resetView" class="hidden">
+    <div class="auth">
+      <h1>Nova lozinka</h1>
+      <p class="muted">Upiši novu lozinku i odmah si prijavljen.</p>
+      <form id="resetForm" novalidate>
+        <label>Nova lozinka<input id="rPass" type="password" autocomplete="new-password" minlength="6"></label>
+        <button type="submit" class="primary" id="resetBtn">Sačuvaj lozinku</button>
+        <p id="resetMsg" class="msg"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- STUDENT -->
+  <section id="studentView" class="hidden">
+    <div class="grid2">
+      <div class="card">
+        <h2>Moj projekat</h2>
+        <form id="profForm" novalidate>
+          <label>Ime i prezime<input id="pName" maxlength="100"></label>
+          <label>Naziv projekta<input id="pProject" maxlength="150" placeholder="npr. FleetTrack"></label>
+          <label>GitHub repo<input id="pRepo" inputmode="url" autocomplete="url" maxlength="300" placeholder="https://github.com/ime/projekat"></label>
+          <button type="submit" class="primary">Sačuvaj</button>
+          <p id="profMsg" class="msg"></p>
+        </form>
+      </div>
+      <div class="card totals">
+        <div><span>Ukupno</span><b id="sTotal">0 h</b></div>
+        <div><span>Ova sedmica</span><b id="sWeek">0 h</b></div>
+        <div><span>Radnih dana</span><b id="sDays">0</b></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 id="entryTitle">Dodaj sate</h2>
+      <form id="entryForm" class="entry-form" novalidate>
+        <label>Datum<input id="eDate" type="date" required></label>
+        <label>Sati<input id="eHours" inputmode="decimal" placeholder="npr. 2,5 ili 2:30" required></label>
+        <label class="grow">Šta si radio<input id="eDesc" maxlength="1000" placeholder="npr. REST endpointi za vozila"></label>
+        <div class="actions">
+          <button type="submit" class="primary" id="entryBtn">Dodaj</button>
+          <button type="button" class="ghost hidden" id="entryCancel">Odustani</button>
+        </div>
+      </form>
+      <p id="entryMsg" class="msg"></p>
+    </div>
+
+    <div class="card">
+      <h2>Moji unosi</h2>
+      <table class="stack">
+        <thead><tr><th>Datum</th><th class="num">Sati</th><th>Opis</th><th></th></tr></thead>
+        <tbody id="myRows"></tbody>
+      </table>
+      <p id="myEmpty" class="muted hidden">Još nema unosa. Dodaj prve sate iznad.</p>
+    </div>
+  </section>
+
+  <!-- MENTOR -->
+  <section id="mentorView" class="hidden">
+    <div class="head-row">
+      <h1>Pregled studenata</h1>
+      <button id="pdfAll" class="primary">Izvezi PDF</button>
+    </div>
+    <div class="card totals three">
+      <div><span>Studenata</span><b id="mCount">0</b></div>
+      <div><span>Ukupno sati</span><b id="mTotal">0 h</b></div>
+      <div><span>Ova sedmica</span><b id="mWeek">0 h</b></div>
+    </div>
+    <div class="card">
+      <table class="stack">
+        <thead><tr><th>Student</th><th>Projekat</th><th>Repo</th><th class="num">Ukupno</th><th class="num">Ova sedmica</th><th>Zadnji unos</th><th></th></tr></thead>
+        <tbody id="mRows"></tbody>
+      </table>
+      <p id="mEmpty" class="muted hidden">Još se niko od studenata nije registrovao.</p>
+    </div>
+  </section>
+
+</main>
+
+<div id="print"></div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
